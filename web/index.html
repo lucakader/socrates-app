@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#233a4a">
+  <title>Your topics · Socrates</title>
+  <link rel="icon" href="./assets/socrates.png">
+  <link rel="stylesheet" href="./style.css">
+  <script src="./lesson.js" defer></script>
+  <link rel="stylesheet" href="./topics.css">
+  <script src="./topics.js" defer></script>
+  <script src="./home.js" defer></script>
+  <script src="./app.js" defer></script>
+  <script type="module" src="./live.mjs"></script>
+</head>
+<body>
+  <header class="mast"><div class="mast-inner">
+    <a class="brand" href="?" aria-label="Socrates home"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Socrates</a>
+    <nav class="room-nav" id="room-nav" hidden><a class="home-link" href="?">Your topics</a><button class="restart quiet" id="restart">Restart session</button></nav>
+  </div></header>
+  <main id="home" hidden>
+    <header class="home-heading">
+      <div class="academy-mural" role="img" aria-label="A pixel-art Athenian courtyard with philosophers talking beneath sunlit arches"></div>
+      <div class="home-intro"><h1>Your topics</h1><button class="primary add-topic" id="create"><span aria-hidden="true">+</span> New topic</button></div>
+      <span class="mosaic-band" aria-hidden="true"></span>
+    </header>
+    <nav class="views" aria-label="Topic lists"><button id="active-view" aria-pressed="true">Active</button><button id="archived-view" aria-pressed="false">Archived</button></nav>
+    <div id="topic-list" class="topic-list"></div>
+    <section class="starters" id="starters" aria-labelledby="starter-title"><h2 id="starter-title">Start a guided topic</h2><div id="suggestions"></div></section>
+    <p class="home-foot" id="home-status" role="status">Topics and conversations are saved on this device.</p>
+  </main>
+  <dialog id="topic-dialog" aria-labelledby="dialog-heading">
+    <form id="topic-form" class="editor">
+      <h2 id="dialog-heading">New topic</h2>
+      <label for="topic-name">Topic name</label>
+      <input id="topic-name" maxlength="80" placeholder="e.g. Exploring the night sky" required autocomplete="off">
+      <div id="skill-fields"><label for="topic-skills">Subskills <span class="optional">(optional)</span></label>
+        <textarea id="topic-skills" maxlength="500" rows="2" placeholder="Moon phases, constellations, seasons"></textarea>
+        <small>Separate subskills with commas, or let Socrates suggest them.</small>
+      </div>
+      <p class="form-error" id="form-error" role="alert"></p>
+      <button type="button" id="archive" class="archive" hidden>Archive topic</button>
+      <footer><button type="button" id="dismiss" class="quiet">Cancel</button><button class="primary" id="save-topic">Create topic</button></footer>
+    </form>
+  </dialog>
+  <main id="room" hidden>
+    <header class="lesson-header"><p class="kicker" id="room-kind">Guided practice</p><h1 id="room-title"></h1></header>
+    <div class="layout">
+      <section class="chat" aria-label="Chat with Socrates">
+        <header class="tutor-header">
+          <div class="portrait"><img src="./assets/socrates.png" alt="Pixel portrait of Socrates" width="72" height="72"></div>
+          <div><h2>Socrates</h2><p id="tutor-byline">Your tutor</p></div>
+          <button id="model-settings" class="model-settings" hidden>Connect model</button>
+          <span class="frieze" aria-hidden="true"></span>
+        </header>
+        <div class="messages" id="messages" role="log" aria-live="polite" aria-relevant="additions" aria-label="Conversation" tabindex="0"></div>
+        <div class="compose">
+          <p id="turn-status" role="status" hidden></p>
+          <button id="begin" class="primary" hidden>Start diagnostic</button>
+          <div id="ratings" class="rating-options" aria-label="Choose your current level" hidden></div>
+          <div class="helpers"><button id="hint" type="button">Give me a hint</button><button id="explain" type="button">Explain this</button></div>
+          <form id="form"><label class="sr" for="answer">Your answer to Socrates</label>
+            <textarea id="answer" rows="2" placeholder="Write your answer…" maxlength="2000"></textarea>
+            <button id="send" class="primary" type="submit">Send</button>
+          </form>
+          <p id="save-status" class="save">Saved on this device</p>
+        </div>
+      </section>
+      <aside><details class="map" id="map" open>
+        <summary><span class="map-title">Skill map</span><span class="expand-icon" aria-hidden="true"></span></summary>
+        <div class="map-body"><div id="skills"></div>
+          <details class="scale"><summary>How levels work</summary><p>Each bar has five steps. The shaded row is your current focus. Select another skill to practise it.</p><ol start="0"><li>New</li><li>Familiar</li><li>Can follow</li><li>With help</li><li>Independent</li><li>Can teach</li></ol><p id="scale-explanation">Two distinct unaided answers on the same skill move its bar one step.</p></details>
+        </div>
+      </details><div role="status" id="progress-note" class="sr"></div></aside>
+    </div>
+  </main>
+  <dialog id="model-dialog" aria-labelledby="model-title">
+    <form id="model-form" class="editor">
+      <h2 id="model-title">Tutor model</h2>
+      <p>Connect your OpenRouter account. Each turn sends this topic’s recent conversation, learning notes, and skill map to your selected model. Usage is billed to your account.</p>
+      <label for="model-name">OpenRouter model ID</label>
+      <input id="model-name" required maxlength="150" autocomplete="off" spellcheck="false" aria-describedby="model-help">
+      <small id="model-help">Choose a model that supports structured outputs. Your connection lasts for this tab.</small>
+      <p><a class="practice-link" id="offline-option" href="?">Try offline practice</a></p>
+      <button type="button" id="disconnect" class="archive" hidden>Disconnect this tab</button>
+      <footer><button type="button" id="close-model" class="quiet">Cancel</button><button id="connect-model" class="primary">Connect OpenRouter</button></footer>
+    </form>
+  </dialog>
+  <dialog id="confirm"><h2>Restart this session?</h2><p>This clears this topic’s answers, draft and progress.</p>
+    <div><button id="cancel" class="quiet">Keep studying</button><button id="reset" class="primary">Restart</button></div>
+  </dialog>
+  <noscript>Please enable JavaScript to use the tutor and progress bars.</noscript>
+</body></html>

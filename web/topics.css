@@ -1,0 +1,97 @@
+.room-nav, .topic-actions, .views, .starter, .editor footer { display: flex; align-items: center }
+.room-nav { gap: 14px }
+.room-nav a { color: var(--lapis); font-size: .9rem; font-weight: 650; text-decoration: none }
+.home-heading { position: relative; isolation: isolate; display: flex; align-items: center; min-height: clamp(224px,22vw,272px); overflow: hidden; margin: 25px 0 16px; padding: 30px clamp(25px,4vw,52px) 40px; border: 1px solid #494334; border-radius: 5px; background: var(--deep); color: #fff6df }
+.academy-mural { position: absolute; inset: 0 0 0 18%; z-index: -2; background: url('./assets/academy.webp') center 52% / cover no-repeat; image-rendering: pixelated }
+.home-heading::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg,#203847 0%,#203847 17%,#203847ed 24%,#203847a8 32%,#20384728 44%,transparent 53%) }
+.home-intro { position: relative }
+.home-heading h1 { font-size: clamp(3rem,5vw,4.4rem); line-height: 1; text-shadow: 0 2px 0 #1b2a3444 }
+.add-topic { gap: 8px; margin-top: 21px; background: #f0ce91; color: #2f322e; border-color: #b28c54; box-shadow: 0 2px 0 #152a36; min-height: 43px }
+.add-topic span { font: 500 1.15rem/1 var(--sans) }
+.add-topic:hover { background: #ffe1ad }
+.add-topic:focus-visible { outline-color: white }
+.mosaic-band {
+  position: absolute; inset: auto 0 0; height: 13px; color: #d5b77e; background-color: #314353; border-block: 2px solid #d4b27c;
+  background-image: linear-gradient(90deg,currentColor 2px,transparent 2px),linear-gradient(90deg,currentColor 12px,transparent 12px),linear-gradient(90deg,currentColor 2px,transparent 2px),linear-gradient(90deg,currentColor 6px,transparent 6px),linear-gradient(90deg,currentColor 2px,transparent 2px);
+  background-size: 18px 9px,18px 2px,18px 7px,18px 2px,18px 4px;
+  background-position: 0 0,0 0,10px 0,6px 5px,6px 3px;
+  background-repeat: repeat-x;
+}
+.views { gap: 24px; margin-bottom: 15px; border-bottom: 1px solid var(--line) }
+.views button { padding: 9px 2px 10px; border-bottom: 3px solid transparent; color: var(--muted); font-size: .94rem; min-height: 44px }
+.views button[aria-pressed=true] { border-color: var(--clay); color: var(--ink); font-weight: 650 }
+.topic-list { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 15px }
+.topic-card { --accent: var(--lapis); position: relative; padding: 22px 25px }
+.theme-shapes { --cover: #d4dfcd; --accent: #44604c }
+.theme-water { --cover: #f3d4af; --accent: #915334 }
+.theme-maps, .theme-reflection { --cover: #dde5e8; --accent: #456478 }
+.topic-card.featured { grid-column: 1/-1; display: grid; grid-template-columns: 96px minmax(0,1fr); align-items: center; gap: 25px; border-left: 4px solid var(--clay); padding: 23px 27px }
+.featured .topic-info { grid-area: 1/2 }
+.topic-info { min-width: 0 }
+.topic-tag { margin-bottom: 5px; color: var(--clay) }
+.topic-title, .starters h2, .empty-topics h2 { font: 500 1.75rem/1.14 var(--serif); letter-spacing: -.04em }
+.topic-title { overflow-wrap: anywhere; padding-right: 28px }
+.topic-title a { color: inherit; text-decoration: none }
+.featured .topic-title { font-size: clamp(1.9rem,3.1vw,2.65rem) }
+.topic-title a:hover, .home-link:hover { text-decoration: underline; text-underline-offset: 4px }
+.topic-focus, .empty-topics p { margin-top: 6px; color: var(--muted); font-size: .95rem; overflow-wrap: anywhere }
+.topic-progress { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin: 13px 0 16px; color: var(--muted); font-size: .81rem }
+.topic-progress progress { width: 120px; height: 7px; appearance: none; border: 0; border-radius: 1px; overflow: hidden; background: #dfd8c9; color: var(--accent) }
+.topic-progress progress::-webkit-progress-bar { background: #dfd8c9 }
+.topic-progress progress::-webkit-progress-value { background: var(--accent) }
+.topic-progress progress::-moz-progress-bar { background: var(--accent) }
+.topic-actions { gap: 14px; flex-wrap: wrap }
+.topic-meta, .home-foot, .starter-copy > span, .optional { font-size: .84rem; color: var(--muted) }
+.manage { position: absolute; top: 8px; right: 9px; width: 44px; height: 44px; color: var(--muted); border-radius: 3px; letter-spacing: 1px }
+.manage:hover { background: #eee8d9 }
+.shelf-art { grid-area: 1/1; position: relative; display: grid; align-items: end; justify-content: center; width: 96px; height: 113px; padding-bottom: 5px; overflow: hidden; border: 2px solid #b29668; border-radius: 48px 48px 1px 1px; background: #d6b887; box-shadow: inset 0 0 0 4px #f4dfb8, inset 0 0 0 5px #b9a077, 0 3px 0 #947553 }
+.shelf-art::after { content: ''; position: absolute; bottom: 3px; left: 0; right: 0; height: 3px; background: #ae8f62 }
+.shelf-portrait { width: 87px; height: 87px; object-fit: contain; image-rendering: pixelated }
+.starters { margin: 27px 0 19px }
+.starters h2 { font-size: 1.65rem; margin-bottom: 12px }
+.starters > div { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px }
+.starter { gap: 15px; text-align: left; padding: 16px 18px; min-width: 0 }
+.starter:hover { border-color: var(--accent); background: #fffbef }
+.book-icon { position: relative; flex: none; width: 30px; height: 36px; border: 2px solid var(--accent); border-left-width: 6px; border-radius: 1px; background: var(--cover); box-shadow: 2px 2px 0 #eee2c7,3px 3px 0 var(--accent); transform: rotate(-4deg) }
+.book-icon::after { content: ''; position: absolute; inset: 5px 3px auto 2px; height: 10px; border-block: 2px solid var(--accent); opacity: .7 }
+.starter-copy { display: grid; gap: 2px; min-width: 0 }
+.starter-copy strong { color: var(--ink); font: 600 1.18rem/1.25 var(--serif) }
+.starter-add { margin-left: auto; color: var(--accent); font-size: 1.35rem }
+.home-foot { margin: 22px 0 }
+.empty-topics { grid-column: 1/-1; padding: 30px; border: 1px dashed #b49c78; border-radius: 4px; background: var(--card) }
+#topic-dialog { width: min(460px,94vw); max-width: 94vw }
+.editor h2 { margin-bottom: 20px }
+.editor label { display: block; font-weight: 600; font-size: .9rem; margin: 13px 0 5px }
+.editor input, .editor textarea { width: 100%; padding: 9px 11px; border: 1px solid #b2a38c; border-radius: 3px; background: #fffef9 }
+.editor textarea { height: 70px; resize: vertical }
+.editor small { display: block; margin-top: 5px; font-size: .875rem; color: var(--muted) }
+.editor .form-error { font-size: .875rem; color: #8b3d38; margin: 8px 0 }
+.archive { color: var(--clay); padding: 8px 0; font-weight: 650 }
+.editor footer { justify-content: flex-end; margin-top: 18px; gap: 8px }
+@media (max-width: 760px) {
+  .home-heading { min-height: 185px; margin: 17px 0 11px; padding: 20px 20px 28px }
+  .home-heading h1 { font-size: clamp(2.1rem,7.7vw,3rem) }
+  .academy-mural { left: 0; background-position: 59% center }
+  .home-heading::before { background: linear-gradient(90deg,#203847f7 0%,#203847e0 20%,#20384772 43%,transparent 62%) }
+  .add-topic { margin-top: 15px; padding: 7px 12px }
+  .views { margin-bottom: 12px }
+  .topic-list, .starters > div { grid-template-columns: 1fr }
+  .topic-card.featured { grid-template-columns: 59px minmax(0,1fr); gap: 13px; padding: 18px 15px }
+  .shelf-art { align-self: start; margin-top: 5px; width: 59px; height: 74px }
+  .shelf-portrait { width: 53px; height: 53px }
+  .featured .topic-title { font-size: 1.82rem }
+  .topic-actions { gap: 8px }
+  .topic-progress { gap: 8px; margin: 10px 0 13px }
+  .topic-progress progress { width: 75px }
+  .manage { top: 1px; right: 1px }
+  .starters { margin-top: 23px }
+  .room-nav { gap: 1px }
+  .room-nav .quiet { padding-right: 0 }
+  .starter { padding: 14px }
+}
+@media (max-width: 380px) {
+  .topic-card.featured { grid-template-columns: minmax(0,1fr); padding: 17px }
+  .featured .topic-info { grid-area: auto }
+  .shelf-art { display: none }
+  .room-nav a, .restart { font-size: .8rem }
+}

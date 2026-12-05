@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Socrates skill map",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "currentSkillId", "subskills"],
+  "properties": {
+    "version": {"const": 1},
+    "currentSkillId": {"type": ["string", "null"]},
+    "subskills": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "name", "level"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "name": {"type": "string", "minLength": 1},
+          "level": {"type": "integer", "minimum": 0, "maximum": 5}
+        }
+      }
+    }
+  }
+}
